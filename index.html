@@ -92,8 +92,16 @@ html[lang=ar] .hero h1{line-height:1.05}
 .dots span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .dots i{width:9px;height:9px;transform:rotate(45deg);background:var(--c)}
 .orbit{position:relative}
-.orbit svg{display:block;width:100%;height:auto;max-height:600px;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:visible}
-.orbit::before{content:"";position:absolute;inset:22%;background:radial-gradient(circle,#2563ff,#ff3d8b 80%);opacity:.28;filter:blur(70px);border-radius:50%;pointer-events:none}
+.orbit svg{display:block;width:100%;height:auto;max-height:600px;border-radius:28px;transform:perspective(1400px) rotateX(calc(18deg + var(--sc,0deg) + var(--rx,0deg))) rotateY(var(--ry,0deg));transform-origin:50% 60%;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 50px 90px -40px #000,0 0 0 1px #123a66}
+.orbit::before{content:"";position:absolute;inset:18%;background:radial-gradient(circle,#22d3ee,#2563ff 70%);opacity:.35;filter:blur(80px);border-radius:50%;pointer-events:none}
+.pz{stroke-dasharray:10 90;animation:zap 2.6s linear infinite}
+.pz.big{stroke-dasharray:12 88;animation-duration:1.8s}
+@keyframes zap{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.scan{animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(140px)}}
+.bit{opacity:0;animation:bit 5s linear infinite}
+@keyframes bit{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-150px)}}
+.js .bchip{animation:pop-in .9s cubic-bezier(.2,.8,.2,1) backwards;transform-box:fill-box;transform-origin:center}
 .spin{transform-origin:280px 280px;animation:turn 70s linear infinite}
 .spin.rev{animation-duration:45s;animation-direction:reverse}
 @keyframes turn{to{transform:rotate(360deg)}}
@@ -303,7 +311,7 @@ form{grid-template-columns:minmax(0,1fr)}.panel{min-height:0;padding:22px}h2{fon
    </div>
   </div>
   <div class="orbit" aria-hidden="true">
-   <svg id="orb" viewBox="0 0 560 560"></svg>
+   <svg id="orb" viewBox="0 0 600 600"></svg>
   </div>
  </div>
 </section>
@@ -535,28 +543,58 @@ T.fr=fr;let L='fr';
 const tr=k=>T[L][k]||fr[k]||'';
 const META={fr:D.querySelector('meta[name=description]').content,ar:'GROUPE NEXA، مجموعة تونسية لمشاريع ريادية: ابتكار، تكنولوجيا، حلول رقمية وتطوير الأعمال. Think. Innovate. Build.',en:'GROUPE NEXA, a Tunisian group of entrepreneurial projects: innovation, technology, digital solutions and business development. Think. Innovate. Build.'};
 
-/* ---------- hero orbit ---------- */
-const O=D.getElementById('orb'),C=280,RR=205;
-const ON=[['nb',-90],['ap',-18],['nx',54],['nt',126],['sx',198]];
-const pos=(a,r)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
-let os=`<defs><radialGradient id="core" cx="50%" cy="40%"><stop offset="0" stop-color="#0e3a4d"/><stop offset="1" stop-color="#041a23"/></radialGradient><linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563ff"/><stop offset=".5" stop-color="#ff3d8b"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
-<g class="spin"><circle cx="${C}" cy="${C}" r="${RR}" fill="none" stroke="#1d4a5a" stroke-width="1.5" stroke-dasharray="2 10"/></g>
-<g class="spin rev"><circle cx="${C}" cy="${C}" r="130" fill="none" stroke="#1d4a5a" stroke-width="1.2" stroke-dasharray="30 18"/></g>
-<circle cx="${C}" cy="${C}" r="258" fill="none" stroke="#123848" stroke-width="1"/>`;
-const ring=[];ON.forEach((o,i)=>{const n=ON[(i+1)%ON.length];ring.push([o,n])});
-/* spokes and ring links */
-os+='<g id="sp">'+ON.map(([k,a])=>{const p=pos(a,RR);return `<line x1="${C}" y1="${C}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="${BR[k].c}" stroke-opacity=".55" stroke-width="2" class="flow" style="animation-delay:-${(Math.random()*1.6).toFixed(2)}s"/>`}).join('')+'</g>';
-os+=ON.map(([k,a],i)=>{const p=pos(a,RR),r=k==='sx'?30:40;return `<g class="nd" data-k="${k}" style="animation-delay:${.3+i*.12}s"><circle class="halo" cx="${p[0]}" cy="${p[1]}" r="${r+10}" fill="${BR[k].c}" opacity=".18"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#06222e" stroke="${BR[k].c}" stroke-width="3"/><g transform="translate(${p[0]-(k==='sx'?16:20)} ${p[1]-(k==='sx'?16:20)}) scale(${k==='sx'?1.33:1.67})" fill="none" stroke="${BR[k].c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g><text x="${p[0]}" y="${p[1]+r+24}" text-anchor="middle" fill="#e3f3f8" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${k==='sx'?19:20}" letter-spacing=".3">${BR[k].n}</text></g>`}).join('');
-os+=`<g class="nd" style="animation-delay:.1s"><circle cx="${C}" cy="${C}" r="80" fill="url(#core)" stroke="url(#cs)" stroke-width="3"/><text x="${C}" y="${C-6}" text-anchor="middle" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">GROUPE</text><text x="${C}" y="${C+22}" text-anchor="middle" fill="#7fa6ff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">NEXA</text></g>`;
-/* NEXA BUSINESS -> SYN0X tether (product link) */
-const pb=pos(-90,RR),psx=pos(198,RR);
-os=os.replace('<g id="sp">',`<path d="M${pb[0]} ${pb[1]} Q ${C-250} ${C-170} ${psx[0]} ${psx[1]}" fill="none" stroke="#6b93ff" stroke-width="1.5" stroke-dasharray="3 6" opacity=".7"/><g id="sp">`);
-O.innerHTML=os;
-const nds=[...O.querySelectorAll('.nd[data-k]')];
-const spread=s=>nds.forEach((n,i)=>{const a=ON[i][1]*Math.PI/180;n.style.transform=`translate(${(Math.cos(a)*s).toFixed(1)}px,${(Math.sin(a)*s).toFixed(1)}px)`});
+/* ---------- hero chip (processor on a circuit board) ---------- */
+const O=D.getElementById('orb');
+const CH={nb:[300,70,170],ap:[500,232,150],nx:[470,505,130],nt:[130,505,140],sx:[100,232,120]};
+const TR={nb:'M300 215V94',ap:'M385 262H400L425 237',nx:'M352 385V425L412 481',nt:'M248 385V430L198 481',sx:'M215 262H185L160 237'};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let cs=`<defs>
+<radialGradient id="die" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#5ef2c4"/><stop offset=".45" stop-color="#22d3ee"/><stop offset="1" stop-color="#1546d6"/></radialGradient>
+<linearGradient id="pkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a63d8"/><stop offset="1" stop-color="#0d2a7a"/></linearGradient>
+<pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="#041a23" stroke-opacity=".35" stroke-width="1"/></pattern>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<clipPath id="dieclip"><rect x="238" y="238" width="124" height="124" rx="4"/></clipPath>
+</defs>
+<rect x="0" y="0" width="600" height="600" rx="28" fill="#03101a"/>
+<rect x="0" y="0" width="600" height="600" rx="28" fill="none" stroke="#123a66" stroke-width="1.5"/>`;
+/* decorative bus traces on 4 sides */
+let deco='';
+for(let s=0;s<4;s++){let g='';for(let i=-5;i<=5;i++){if(Math.abs(i)<2)continue;const x=300+i*13,sg=Math.sign(i),k=Math.abs(i),L=rnd(60,150);
+ const y1=205-k*4,x2=x+sg*(30+k*6),y2=y1-(30+k*6),y3=Math.max(18,y2-L);
+ g+=`<path d="M${x} 215V${y1}L${x2} ${y2}V${y3.toFixed(0)}" fill="none" stroke="#2563ff" stroke-opacity=".45" stroke-width="1.6"/><circle cx="${x2}" cy="${y3.toFixed(0)}" r="3.2" fill="#03101a" stroke="#4f7dff" stroke-width="1.4"/>`;
+ if(Math.random()<.35)g+=`<path d="M${x} 215V${y1}L${x2} ${y2}V${y3.toFixed(0)}" pathLength="100" class="pz" fill="none" stroke="#9fd8ff" stroke-width="2" style="animation-delay:-${rnd(0,4).toFixed(2)}s"/>`}
+ deco+=`<g transform="rotate(${s*90} 300 300)">${g}</g>`}
+cs+=`<g opacity=".9">${deco}</g>`;
+/* scattered SMD parts */
+[[60,70],[520,90],[560,380],[40,370],[250,560],[350,40],[545,560],[30,560]].forEach(([x,y],i)=>{cs+=`<g transform="translate(${x} ${y}) rotate(${i%2?90:0})"><rect x="-9" y="-4" width="18" height="8" rx="1.5" fill="#0b1f3a" stroke="#3a63d8"/><rect x="-9" y="-4" width="4" height="8" fill="#9fb7d9"/><rect x="5" y="-4" width="4" height="8" fill="#9fb7d9"/></g>`});
+/* glow under chip */
+cs+=`<rect x="200" y="200" width="200" height="200" fill="#2563ff" opacity=".55" filter="url(#soft)"/>`;
+/* brand traces (base + travelling light) */
+const keys=['nb','ap','nx','nt','sx'];
+cs+=keys.map(k=>`<path d="${TR[k]}" fill="none" stroke="${BR[k].c}" stroke-width="3.2" stroke-linecap="round" opacity=".85"/><path d="${TR[k]}" pathLength="100" class="pz big" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" filter="url(#glow)" style="animation-delay:-${rnd(0,2).toFixed(2)}s"/>`).join('');
+cs+=`<path d="M215 70H140L100 110V208" fill="none" stroke="#6b93ff" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>`;
+/* package + pins */
+let pins='';for(let i=0;i<18;i++){const p=222+i*9;pins+=`<rect x="${p}" y="207" width="4" height="9" rx="1"/><rect x="${p}" y="384" width="4" height="9" rx="1"/><rect x="207" y="${p}" width="9" height="4" rx="1"/><rect x="384" y="${p}" width="9" height="4" rx="1"/>`}
+cs+=`<g fill="#b9cbe8">${pins}</g>
+<rect x="215" y="215" width="170" height="170" rx="10" fill="url(#pkg)" stroke="#7fa6ff" stroke-width="1.5"/>
+<rect x="222" y="222" width="156" height="156" rx="7" fill="none" stroke="#9fc0ff" stroke-opacity=".5"/>
+${[[226,226],[374,226],[226,374],[374,374]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#0b1f3a" stroke="#9fc0ff"/>`).join('')}
+<rect x="238" y="238" width="124" height="124" rx="4" fill="url(#die)"/>
+<rect x="238" y="238" width="124" height="124" rx="4" fill="url(#grid)"/>
+<g clip-path="url(#dieclip)"><rect class="scan" x="238" y="226" width="124" height="14" fill="#eafffb" opacity=".55"/></g>
+<rect x="238" y="238" width="124" height="124" rx="4" fill="none" stroke="#c7f9ff" stroke-width="1.2"/>
+<text x="300" y="296" text-anchor="middle" fill="#03101a" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="21" letter-spacing="1.5">GROUPE</text>
+<text x="300" y="320" text-anchor="middle" fill="#03101a" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="21" letter-spacing="1.5">NEXA</text>`;
+/* brand chips */
+cs+=keys.map((k,i)=>{const [x,y,w]=CH[k],h=48,c=BR[k].c;let pp='';for(let j=0;j<Math.floor((w-24)/12);j++){const px=x-w/2+14+j*12;pp+=`<rect x="${px}" y="${y-h/2-6}" width="4" height="6" rx="1"/><rect x="${px}" y="${y+h/2}" width="4" height="6" rx="1"/>`}
+ return `<g class="bchip" style="animation-delay:${.3+i*.12}s"><rect x="${x-w/2-6}" y="${y-h/2-6}" width="${w+12}" height="${h+12}" rx="12" fill="${c}" opacity=".35" filter="url(#soft)"/><g fill="#b9cbe8">${pp}</g><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="#071a33" stroke="${c}" stroke-width="2.2"/><circle cx="${x-w/2+9}" cy="${y-h/2+9}" r="2.5" fill="${c}"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${k==='sx'?20:19}" letter-spacing=".3">${BR[k].n}</text></g>`}).join('');
+/* floating bits */
+cs+=Array.from({length:14},(_,i)=>`<text class="bit" x="${rnd(200,400).toFixed(0)}" y="${rnd(150,230).toFixed(0)}" fill="#7fd8ff" font-family="Space Grotesk,monospace" font-size="${rnd(11,17).toFixed(0)}" style="animation-delay:-${rnd(0,6).toFixed(2)}s;animation-duration:${rnd(4,7).toFixed(1)}s">${Math.random()<.5?0:1}</text>`).join('');
+O.innerHTML=cs;
 /* tilt */
 const orbEl=D.querySelector('.orbit');
-if(!still&&matchMedia('(pointer:fine)').matches){const h=D.querySelector('.hero');h.addEventListener('pointermove',e=>{const r=orbEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;O.style.setProperty('--ry',(x*12).toFixed(2)+'deg');O.style.setProperty('--rx',(-y*10).toFixed(2)+'deg')});h.addEventListener('pointerleave',()=>{O.style.setProperty('--ry','0deg');O.style.setProperty('--rx','0deg')})}
+if(!still&&matchMedia('(pointer:fine)').matches){const h=D.querySelector('.hero');h.addEventListener('pointermove',e=>{const r=orbEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;O.style.setProperty('--ry',(x*14).toFixed(2)+'deg');O.style.setProperty('--rx',(-y*10).toFixed(2)+'deg')});h.addEventListener('pointerleave',()=>{O.style.setProperty('--ry','0deg');O.style.setProperty('--rx','0deg')})}
 
 /* ---------- marquee ---------- */
 const mw=[['NEXA BUSINESS','#2563ff'],['SYN0X','#6b93ff'],['ALITA PROD','#ff3d8b'],['NEXORA','#ffb020'],['NEXA TECH','#10b981'],['Think. Innovate. Build.','#7fa6ff']];
@@ -631,7 +669,7 @@ const pr=D.getElementById('prog'),hd=D.getElementById('hd'),road=D.getElementByI
 let tick=false;
 const onS=()=>{tick=false;const y=scrollY,h=R.scrollHeight-innerHeight;
  pr.style.transform=`scaleX(${h>0?y/h:0})`;up.classList.toggle('on',y>900);hd.classList.toggle('on',y>20);
- if(!still){const p=Math.min(1,Math.max(0,y/(hero.offsetHeight*.8)));spread(p*26)}
+ if(!still){const p=Math.min(1,Math.max(0,y/(hero.offsetHeight*.8)));O.style.setProperty('--sc',(p*14).toFixed(2)+'deg')}
  const r=road.getBoundingClientRect();const q=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.15)));rl.parentElement.style.setProperty('--p',q.toFixed(3))};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});
 addEventListener('resize',onS);
