@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GROUPE NEXA, groupe tunisien de projets entrepreneuriaux : innovation, technologie, solutions digitales et développement des affaires. Think. Innovate. Build.">
+<meta name="theme-color" content="#041a23">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GROUPE NEXA">
+<meta property="og:title" content="GROUPE NEXA | Think. Innovate. Build.">
+<meta property="og:description" content="Un écosystème de marques spécialisées : NEXA BUSINESS, SYN0X, ALITA PROD, NEXORA et NEXA TECH.">
+<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="ar_TN"><meta property="og:locale:alternate" content="en_US">
+<title>GROUPE NEXA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23041a23'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='%23f6fbfd'%3EGN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* GROUPE NEXA — parent-brand site.
+   COLOUR base: petrol navy #06222e / #041a23 + snow white #f6fbfd.
+   Brand accents: NEXA BUSINESS electric blue #2563ff (SYN0X inherits a lighter blue #6b93ff, as a NEXA BUSINESS product),
+   ALITA PROD pink #ff3d8b, NEXORA amber #ffb020, NEXA TECH emerald #10b981.
+   TYPE Space Grotesk display + Inter text; Cairo for Arabic. Same spirit as the NEXA BUSINESS site. */
+:root{--navy:#06222e;--deep:#041a23;--snow:#f6fbfd;--ice:#e7f2f6;--ink:#06222e;--mut:#3b5965;--line:#c9dfe7;--card:#fff;
+--blue:#2563ff;--syn:#6b93ff;--pink:#ff3d8b;--amber:#ffb020;--emer:#10b981;
+--fd:"Space Grotesk",system-ui,sans-serif;--ft:Inter,system-ui,sans-serif}
+html[lang=ar]{--fd:Cairo,"Space Grotesk",sans-serif;--ft:Cairo,Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.6 var(--ft);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.35}
+h2{font-size:clamp(32px,4.4vw,54px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,120px);padding-inline:max(5vw,18px)}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.note{font-size:13px;color:var(--mut)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px var(--ft);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+.dark{background:var(--deep);color:#e3f3f8;--ink:#e3f3f8;--mut:#9dbcc8;--line:#17414f;--card:#0a2c3a}
+.dark .eyebrow{color:#7fa6ff}
+/* placeholders for unconfirmed info */
+.ph{display:inline-block;border:1.5px dashed currentColor;border-radius:8px;padding:1px 8px;font:500 .92em ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+html[lang=ar] .ph{font-family:var(--ft)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font:600 16px var(--ft);text-decoration:none;cursor:pointer;background:transparent;color:var(--ink);transition:transform .25s,background .25s,color .25s,border-color .25s;position:relative;overflow:hidden}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.pri:hover::after{left:120%}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+html[dir=rtl] .btn .ar{transform:scaleX(-1)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* progress + header */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--blue),var(--pink) 35%,var(--amber) 65%,var(--emer));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+html[dir=rtl] #prog{transform-origin:100% 50%}
+header{position:fixed;inset:0 0 auto;z-index:50;color:#e3f3f8;--ink:#e3f3f8;--bg:#041a23;--line:#1d4a5a;--hov:#0e3445;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s,padding .3s}
+header.on{background:rgba(4,26,35,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding-block:8px}
+.hd{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Space Grotesk",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.logo .lg{width:36px;height:36px;border:1.5px dashed #7fa6ff;border-radius:10px;display:grid;place-items:center;font:600 9px var(--ft);letter-spacing:.08em;color:#7fa6ff;flex:none}
+.logo b span{color:#7fa6ff}
+nav.links{display:flex;gap:2px;margin-inline-start:auto}
+nav.links a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;transition:background .2s,color .2s}
+nav.links a:hover{background:var(--hov)}
+nav.links a.act{background:var(--hov);color:#7fd8ea}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.lang button{min-width:40px;min-height:36px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 13px Inter,Cairo,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#menu{display:none;min-height:44px;min-width:44px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+/* hero */
+.hero{--ink:#eef8fb;--mut:#a3c1cc;color:var(--ink);background:radial-gradient(55% 65% at 75% 45%,rgba(37,99,255,.26),transparent 70%),radial-gradient(35% 45% at 95% 90%,rgba(255,61,139,.14),transparent 70%),radial-gradient(40% 50% at 5% 0%,rgba(16,185,129,.12),transparent 70%),var(--deep);padding-top:clamp(108px,13vw,150px);padding-bottom:clamp(48px,6vw,84px);position:relative;overflow:hidden;min-height:min(100svh,940px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,166,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(127,166,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent);mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent);pointer-events:none}
+.hero .wrap{width:100%}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .eyebrow{color:#7fd8ea}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.98}
+html[lang=ar] .hero h1{line-height:1.05}
+.hero h1 span{display:block}
+.hero h1 .w2{background:linear-gradient(90deg,#7fa6ff,var(--blue) 30%,var(--pink) 70%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:hue 8s ease-in-out infinite alternate}
+@keyframes hue{to{background-position:100% 0}}
+.hero .sub{font:600 clamp(19px,2vw,24px) var(--fd);margin-top:22px;max-width:30ch}
+.hero .lead{margin-top:14px;color:var(--mut);font-size:clamp(16px,1.4vw,18px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .btn:not(.pri){border-color:#e3f3f8;color:#e3f3f8}
+.dots{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:36px;font:500 13.5px var(--ft);color:var(--mut)}
+.dots span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.dots i{width:9px;height:9px;transform:rotate(45deg);background:var(--c)}
+.orbit{position:relative}
+.orbit svg{display:block;width:100%;height:auto;max-height:600px;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:visible}
+.orbit::before{content:"";position:absolute;inset:22%;background:radial-gradient(circle,#2563ff,#ff3d8b 80%);opacity:.28;filter:blur(70px);border-radius:50%;pointer-events:none}
+.spin{transform-origin:280px 280px;animation:turn 70s linear infinite}
+.spin.rev{animation-duration:45s;animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.flow{stroke-dasharray:6 14;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.nd{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.nd .halo{animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.25}}
+.js .nd{animation:pop-in .9s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes pop-in{from{opacity:0;transform:scale(.6)}}
+/* marquee */
+.mq{background:var(--navy);color:#e3f3f8;overflow:hidden;padding:18px 0;border-block:1px solid #17414f}
+.mq div{display:flex;gap:48px;width:max-content;animation:slide 40s linear infinite;font:500 clamp(20px,2.4vw,30px) "Space Grotesk",sans-serif;white-space:nowrap}
+.mq span{display:inline-flex;align-items:center;gap:48px}
+.mq span::after{content:"";width:12px;height:12px;background:var(--c);transform:rotate(45deg)}
+html[dir=rtl] .mq div{animation-name:slider}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes slider{to{transform:translateX(50%)}}
+/* section heads */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+/* about */
+.vm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vm article{position:relative;padding:clamp(26px,3vw,40px);border-radius:26px;overflow:hidden;background:var(--card);border:1.5px solid var(--line)}
+.vm article.v{background:var(--navy);color:#e3f3f8;border-color:var(--navy);--mut:#9dbcc8}
+.vm article.v::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,255,.5),transparent 70%)}
+.vm .k{display:inline-block;font:600 13px var(--ft);letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--ice);color:var(--navy);margin-bottom:22px}
+html[lang=ar] .vm .k{letter-spacing:0;font-size:14px}
+.vm .v .k{background:var(--blue);color:#fff}
+.vm h3{font-size:clamp(22px,2.3vw,30px);line-height:1.25;position:relative}
+.vm p{color:var(--mut);margin-top:14px;position:relative}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(36px,4vw,56px);border-top:2px solid var(--ink)}
+.pil div{padding:24px 24px 4px;border-inline-end:1px solid var(--line)}
+.pil div:first-child{padding-inline-start:0}
+.pil div:last-child{border:0}
+.pil .w{font:700 clamp(30px,3.4vw,44px) "Space Grotesk",sans-serif;letter-spacing:-.03em;direction:ltr;text-align:start;color:var(--c)}
+.pil p{color:var(--mut);font-size:15.5px;margin-top:6px}
+.dom{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.dom span{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px;font-weight:500;background:var(--card);transition:border-color .25s,transform .25s}
+.dom span:hover{border-color:var(--blue);transform:translateY(-2px)}
+/* brands */
+.brands{background:var(--ice)}
+.bgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bc{grid-column:span 2;position:relative;display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:28px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.bc:nth-child(n+4){grid-column:span 3}
+.bc::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.bc::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--c) 16%,transparent),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.bc:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 30px 60px -36px color-mix(in srgb,var(--c) 70%,#000)}
+.bc:hover::after{opacity:1}
+.bc .top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.bc .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bc:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.bc .ic svg{width:30px;height:30px}
+.bc h3{font-family:"Space Grotesk",sans-serif;font-size:23px;letter-spacing:-.01em}
+.bc .tg{display:block;font-size:13.5px;font-weight:600;color:var(--c2,var(--c));margin-top:2px}
+.bc .par{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--navy);color:#e3f3f8;margin-bottom:14px}
+.bc .par i{width:8px;height:8px;background:var(--blue);transform:rotate(45deg)}
+.bc p{color:var(--mut);font-size:15.5px}
+.bc ul{list-style:none;padding:0;margin:18px 0 24px;display:flex;flex-wrap:wrap;gap:6px}
+.bc li{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line)}
+.bc .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:46px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;background:var(--c2);color:#fff;transition:gap .3s,filter .3s}
+.bc .go:hover{gap:14px;filter:brightness(1.08)}
+.bc .go.soon{background:none;color:var(--mut);border:1.5px dashed var(--line);cursor:default}
+.bc[data-b=nexora] .go:not(.soon){background:var(--c);color:#06222e}
+/* synergy diagram */
+.syn .sgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);align-items:center}
+.dg{position:relative}
+.dg svg{display:block;width:100%;height:auto;overflow:visible}
+.dg .ed{transition:opacity .35s,stroke-width .35s}
+.dg .ed.dim{opacity:.12}
+.dg .ed.on{stroke-width:4}
+.dg .gn{cursor:pointer;outline:none}
+.dg .gn circle.r{transition:r .35s,stroke-width .35s}
+.dg .gn:hover circle.r,.dg .gn:focus-visible circle.r,.dg .gn.sel circle.r{stroke-width:5}
+.dg .gn.sel .ring{opacity:1}
+.dg .gn .ring{opacity:0;transition:opacity .3s;animation:turn 12s linear infinite;transform-box:fill-box;transform-origin:center}
+.dg .gn.dim{opacity:.35}
+.dg .gn,.dg .gn *{transition:opacity .35s}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px;min-height:320px}
+.panel h3{display:flex;align-items:center;gap:12px;font-size:24px}
+.panel h3 i{width:14px;height:14px;transform:rotate(45deg);background:var(--c,#7fa6ff);flex:none}
+.panel>p{color:var(--mut);margin:10px 0 18px;font-size:15.5px}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.panel li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:start;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c2) 9%,transparent);border-inline-start:3px solid var(--c2);animation:pop .4s backwards}
+.panel li b{font:700 14px "Space Grotesk",sans-serif;color:var(--c2);text-align:start}
+html[dir=rtl] .panel li b{text-align:right}
+.panel li span{font-size:14.5px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.hint{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--mut)}
+.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);animation:breathe 1.6s infinite}
+/* journey */
+.jr{margin-top:clamp(48px,6vw,80px)}
+.jr h3{font-size:clamp(22px,2.4vw,30px)}
+.jr .note{margin-top:6px}
+.jsteps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:j}
+.jsteps li{position:relative;padding:20px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);counter-increment:j;transition:transform .35s,border-color .35s}
+.jsteps li:hover{transform:translateY(-4px);border-color:var(--c)}
+.jsteps li::before{content:counter(j,decimal-leading-zero);display:block;font:700 28px "Space Grotesk",sans-serif;color:var(--c);margin-bottom:10px}
+.jsteps b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:6px}
+.jsteps span{font-size:14.5px;color:var(--mut);display:block}
+/* vision */
+.vis{background:var(--snow)}
+.road{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:48px}
+.rail{position:absolute;top:12px;left:0;right:0;height:4px;background:var(--line);border-radius:4px}
+.rail i{position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--pink),var(--amber));border-radius:4px;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+html[dir=rtl] .rail i{transform-origin:100% 50%;background:linear-gradient(-90deg,var(--blue),var(--pink),var(--amber))}
+.stp{position:relative;padding:28px;border-radius:24px;background:var(--card);border:1.5px solid var(--line)}
+.stp::before{content:"";position:absolute;top:-46px;inset-inline-start:28px;width:22px;height:22px;background:var(--snow);border:4px solid var(--c);transform:rotate(45deg)}
+.stp .lb{font:600 13px var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+html[lang=ar] .stp .lb{letter-spacing:0;font-size:14px}
+.stp h3{font-size:clamp(26px,2.8vw,36px);margin:8px 0 10px}
+.stp p{color:var(--mut)}
+.stp svg{width:100%;height:90px;margin-top:22px}
+.big{margin-top:clamp(48px,6vw,80px);font:700 clamp(30px,5vw,64px) "Space Grotesk",sans-serif;letter-spacing:-.03em;line-height:1.05;text-align:center;direction:ltr}
+.big span{color:var(--c)}
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.ct h2{font-size:clamp(40px,5.6vw,72px)}
+.info{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.info li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:#0a2c3a}
+.info svg{width:24px;height:24px;flex:none;color:#7fa6ff}
+.info small{display:block;font-size:12.5px;color:var(--mut)}
+.info a{font-weight:600;text-decoration:none}
+.info a:hover{text-decoration:underline}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.full,form .full{grid-column:1/-1}
+input,select,textarea{font:16px var(--ft);color:#06222e;background:var(--snow);border:1.5px solid #23566a;border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:130px;resize:vertical}
+#err{grid-column:1/-1;padding:12px 16px;border-radius:12px;background:#0e3445;border:1.5px solid var(--pink);display:none}
+#err.show{display:block;animation:pop .4s}
+.btn.wab{background:#25d366;border-color:#25d366;color:#05301a}
+footer{background:var(--deep);color:#9dbcc8;padding:30px max(5vw,16px) 110px;font-size:14px;border-top:1px solid #17414f}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px}
+footer b{color:#e3f3f8;font-family:"Space Grotesk",sans-serif}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer nav a{color:#7fd8ea;text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+/* floating */
+.fab{position:fixed;inset-inline-end:max(16px,2vw);bottom:max(16px,2vw);z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+html[dir=rtl] .fab{align-items:flex-start}
+.wa{position:relative;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 18px 0 14px;border-radius:999px;background:#25d366;color:#05301a;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);transition:transform .25s}
+.wa:hover{transform:translateY(-3px)}
+.wa svg{width:30px;height:30px;flex:none}
+.wa small{display:block;font-size:11.5px;font-weight:500;opacity:.8;direction:ltr;text-align:start}
+.wa::before{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid #25d366;animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.35);opacity:0}}
+#up{width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#e3f3f8;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+#up.on{opacity:1;transform:none;pointer-events:auto}
+html[dir=rtl] .hero h1,html[dir=rtl] .pil .w{text-align:right}
+html[dir=rtl] .dots{justify-content:flex-end}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.sc{transform:scale(.94)}
+.js .rv.sc.in{transform:none}
+@media(max-width:1080px){.jsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bc,.bc:nth-child(n+4){grid-column:span 1}.bc:first-child{grid-column:1/-1}}
+@media(max-width:900px){nav.links{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 20px 40px -20px #000}nav.links.open{display:flex;animation:pop .3s}nav.links a{padding:14px 16px}#menu{display:block;margin-inline-start:auto}
+.hgrid,.syn .sgrid,.cgrid,.sh{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.orbit{max-width:520px;width:100%;margin:8px auto 0;order:-1}.hero .hl{text-align:start}.vm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.logo b{font-size:17px}.logo .lg{width:32px;height:32px}.wa .tx{display:none}.wa{padding:0;width:58px;justify-content:center}
+.bgrid,.road,.pil{grid-template-columns:minmax(0,1fr)}.bc:first-child{grid-column:auto}.bc{padding:24px}
+.pil div{padding-inline:0;border:0;border-bottom:1px solid var(--line);padding-bottom:18px}.pil div:last-child{border:0}
+.jsteps{grid-template-columns:minmax(0,1fr)}.jsteps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start}.jsteps li::before{grid-row:span 2;margin:0}
+.road{padding-top:0;padding-inline-start:44px}.rail{top:0;bottom:0;left:12px;right:auto;width:4px;height:auto}html[dir=rtl] .rail{left:auto;right:12px}.rail i{transform-origin:50% 0;transform:scaleY(var(--p,0))}html[dir=rtl] .rail i{transform-origin:50% 0}.stp::before{top:30px;inset-inline-start:-43px}
+form{grid-template-columns:minmax(0,1fr)}.panel{min-height:0;padding:22px}h2{font-size:clamp(30px,8.4vw,40px)}.hero h1{font-size:clamp(46px,14vw,64px)}.acts .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header id="hd">
+ <div class="hd">
+  <a class="logo" href="#top" aria-label="GROUPE NEXA">
+   <!-- PLACEHOLDER: replace this dashed box with the official logo once confirmed -->
+   <span class="lg" title="Logo à venir">LOGO</span>
+   <b>GROUPE <span>NEXA</span></b>
+  </a>
+  <nav class="links" id="nav">
+   <a href="#apropos" data-t="n1">À propos</a>
+   <a href="#marques" data-t="n2">Nos marques</a>
+   <a href="#synergies" data-t="n3">Synergies</a>
+   <a href="#vision" data-t="n4">Vision</a>
+   <a href="#contact" data-t="n5">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue / اللغة / Language">
+   <button data-l="fr" aria-pressed="true" lang="fr">FR</button><button data-l="ar" aria-pressed="false" lang="ar">ع</button><button data-l="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero band">
+ <div class="wrap hgrid">
+  <div class="hl">
+   <span class="eyebrow rv" data-t="hE">Groupe tunisien · Innovation & digital</span>
+   <h1 class="rv" style="--d:.05s" dir="ltr"><span>Think.</span><span class="w2">Innovate.</span><span>Build.</span></h1>
+   <p class="sub rv" style="--d:.15s" data-t="hS">Un écosystème de marques pour faire grandir les idées et les entreprises.</p>
+   <p class="lead rv" style="--d:.2s" data-t="hP">GROUPE NEXA réunit des marques spécialisées dans le logiciel, la création, le commerce en ligne et le matériel informatique, qui travaillent ensemble autour d'une même vision.</p>
+   <div class="acts rv" style="--d:.28s">
+    <a class="btn pri" href="#marques"><span data-t="b1">Découvrir nos marques</span><svg class="ar" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn" href="#contact" data-t="b2">Nous contacter</a>
+   </div>
+   <div class="dots rv" style="--d:.36s" dir="ltr">
+    <span style="--c:var(--blue)"><i></i>NEXA BUSINESS</span><span style="--c:var(--syn)"><i></i>SYN0X</span><span style="--c:var(--pink)"><i></i>ALITA PROD</span><span style="--c:var(--amber)"><i></i>NEXORA</span><span style="--c:var(--emer)"><i></i>NEXA TECH</span>
+   </div>
+  </div>
+  <div class="orbit" aria-hidden="true">
+   <svg id="orb" viewBox="0 0 560 560"></svg>
+  </div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<!-- ABOUT -->
+<section class="band" id="apropos">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="eyebrow rv" data-t="aE">Qui sommes-nous</span><h2 class="rv" data-t="aT">Une maison mère, plusieurs métiers, une seule direction.</h2></div>
+   <p class="lead rv" style="--d:.1s" data-t="aP">GROUPE NEXA est un groupe tunisien de projets et d'activités entrepreneuriales. Il porte des marques centrées sur l'innovation, la technologie, les solutions digitales et le développement des affaires.</p>
+  </div>
+  <div class="vm">
+   <article class="v rv sc"><span class="k" data-t="vK">Notre vision</span><h3 data-t="vT">Bâtir un écosystème intégré de marques spécialisées, d'abord en Tunisie, puis à l'international.</h3><p data-t="vP">Chaque marque se concentre sur son métier ; le groupe les relie pour qu'elles se renforcent mutuellement.</p></article>
+   <article class="rv sc" style="--d:.12s"><span class="k" data-t="mK">Notre mission</span><h3 data-t="mT">Réunir des expertises complémentaires pour offrir des solutions complètes et cohérentes.</h3><p data-t="mP">Logiciel, création, commerce en ligne et matériel : un seul groupe pour accompagner un projet de bout en bout, de l'idée à sa mise en œuvre.</p></article>
+  </div>
+  <div class="pil">
+   <div class="rv" style="--c:var(--blue)"><div class="w">Think.</div><p data-t="p1">Comprendre le besoin et le marché avant d'agir.</p></div>
+   <div class="rv" style="--d:.1s;--c:var(--pink)"><div class="w">Innovate.</div><p data-t="p2">Chercher la solution la plus juste, avec les bons outils.</p></div>
+   <div class="rv" style="--d:.2s;--c:var(--amber)"><div class="w">Build.</div><p data-t="p3">Livrer des solutions concrètes, utiles et durables.</p></div>
+  </div>
+  <div class="dom rv"><span data-t="d1">Innovation</span><span data-t="d2">Technologie</span><span data-t="d3">Solutions digitales</span><span data-t="d4">Développement des affaires</span></div>
+ </div>
+</section>
+
+<!-- BRANDS -->
+<section class="band brands" id="marques">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="eyebrow rv" data-t="bE">Nos marques</span><h2 class="rv" data-t="bT">Cinq marques, un même écosystème.</h2></div>
+   <p class="lead rv" style="--d:.1s" data-t="bP">Chaque marque a son métier et son identité. Ensemble, elles couvrent l'essentiel du parcours d'une entreprise : son image, ses outils, sa vente et son équipement.</p>
+  </div>
+  <div class="bgrid" id="bgrid"></div>
+ </div>
+</section>
+
+<!-- SYNERGIES -->
+<section class="band dark syn" id="synergies">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="eyebrow rv" data-t="sE">Synergies</span><h2 class="rv" data-t="sT">Des marques qui travaillent ensemble.</h2></div>
+   <p class="lead rv" style="--d:.1s" data-t="sP">Chaque marque apporte une expertise. Reliées entre elles, elles permettent de répondre à un projet dans son ensemble, sans multiplier les interlocuteurs.</p>
+  </div>
+  <div class="sgrid">
+   <div class="dg rv sc">
+    <svg id="dg" viewBox="0 0 600 540" role="group" aria-label="Carte des synergies entre les marques"></svg>
+   </div>
+   <div>
+    <div class="panel rv" style="--d:.1s" id="panel" aria-live="polite"></div>
+    <p class="hint" data-t="sH">Touchez une marque pour voir ses liens.</p>
+   </div>
+  </div>
+  <div class="jr">
+   <h3 class="rv" data-t="jT">Exemple de parcours : un commerce qui se lance</h3>
+   <p class="note rv" data-t="jN">Scénario illustratif montrant comment les marques peuvent se compléter.</p>
+   <ol class="jsteps">
+    <li class="rv" style="--c:var(--pink)"><b>ALITA PROD</b><span data-t="j1">Crée l'identité visuelle et les premiers contenus.</span></li>
+    <li class="rv" style="--d:.08s;--c:var(--emer)"><b>NEXA TECH</b><span data-t="j2">Fournit et installe le matériel et le réseau.</span></li>
+    <li class="rv" style="--d:.16s;--c:var(--syn)"><b>SYN0X</b><span data-t="j3">Gère les ventes en caisse et la gestion commerciale.</span></li>
+    <li class="rv" style="--d:.24s;--c:var(--amber)"><b>NEXORA</b><span data-t="j4">Ouvre un canal de vente en ligne.</span></li>
+    <li class="rv" style="--d:.32s;--c:var(--blue)"><b>NEXA BUSINESS</b><span data-t="j5">Développe des outils sur mesure quand l'activité grandit.</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- VISION -->
+<section class="band vis" id="vision">
+ <div class="wrap">
+  <div class="sh">
+   <div><span class="eyebrow rv" data-t="tE">Vision à long terme</span><h2 class="rv" data-t="tT">De la Tunisie vers l'international.</h2></div>
+   <p class="lead rv" style="--d:.1s" data-t="tP">Une trajectoire en trois étapes : des marques solides, un écosystème qui les relie, puis une ouverture vers de nouveaux marchés.</p>
+  </div>
+  <div class="road" id="road">
+   <div class="rail"><i id="rail"></i></div>
+   <div class="stp rv" style="--c:var(--blue)"><span class="lb" data-t="t1l">Étape 1 · Tunisie</span><h3 data-t="t1">Construire</h3><p data-t="t1p">Développer des marques spécialisées et solides sur le marché tunisien.</p>
+    <svg viewBox="0 0 240 90" aria-hidden="true"><g fill="none" stroke="#2563ff" stroke-width="2"><rect x="20" y="50" width="34" height="34" rx="6"/><rect x="66" y="34" width="34" height="50" rx="6" opacity=".7"/><rect x="112" y="18" width="34" height="66" rx="6" opacity=".5"/></g><rect x="112" y="18" width="34" height="14" rx="6" fill="#2563ff"/></svg></div>
+   <div class="stp rv" style="--d:.15s;--c:var(--pink)"><span class="lb" data-t="t2l">Étape 2 · Écosystème</span><h3 data-t="t2">Intégrer</h3><p data-t="t2p">Relier ces marques en un écosystème cohérent, avec des offres complémentaires.</p>
+    <svg viewBox="0 0 240 90" aria-hidden="true"><g stroke="#ff3d8b" stroke-width="2" fill="none" stroke-dasharray="4 5"><path d="M40 45 120 20 200 45 120 72Z M40 45H200 M120 20V72"/></g><g fill="#ff3d8b"><circle cx="40" cy="45" r="8"/><circle cx="120" cy="20" r="8"/><circle cx="200" cy="45" r="8"/><circle cx="120" cy="72" r="8"/></g><circle cx="120" cy="45" r="11" fill="none" stroke="#ff3d8b" stroke-width="3"/></svg></div>
+   <div class="stp rv" style="--d:.3s;--c:var(--amber)"><span class="lb" data-t="t3l">Étape 3 · International</span><h3 data-t="t3">Rayonner</h3><p data-t="t3p">Porter l'écosystème GROUPE NEXA au-delà de la Tunisie, vers les marchés internationaux.</p>
+    <svg viewBox="0 0 240 90" aria-hidden="true"><g fill="none" stroke="#ffb020" stroke-width="2"><circle cx="120" cy="45" r="38"/><ellipse cx="120" cy="45" rx="16" ry="38"/><path d="M82 45h76M88 26h64M88 64h64"/></g><g fill="#ffb020"><circle cx="30" cy="22" r="5"/><circle cx="210" cy="30" r="5"/><circle cx="205" cy="74" r="5"/></g><path d="M35 24 82 38M205 32 158 40M200 72 156 58" stroke="#ffb020" stroke-width="1.5" stroke-dasharray="3 4"/></svg></div>
+  </div>
+  <p class="big rv"><span style="--c:var(--blue)">Think.</span> <span style="--c:var(--pink)">Innovate.</span> <span style="--c:var(--amber)">Build.</span></p>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band dark ct" id="contact">
+ <div class="wrap cgrid">
+  <div>
+   <span class="eyebrow rv" data-t="cE">Contact</span>
+   <h2 class="rv" data-t="cT">Parlons de votre projet.</h2>
+   <p class="lead rv" style="--d:.1s;margin-top:20px" data-t="cP">Une question sur le groupe ou sur l'une de ses marques ? Écrivez-nous : nous vous orienterons vers la bonne équipe.</p>
+   <ul class="info">
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg><div><small>WhatsApp</small><a href="https://wa.me/21629495848" target="_blank" rel="noopener" dir="ltr">+216 29 495 848</a></div></li>
+    <li class="rv" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><small data-t="iE">Email</small><span class="ph" data-t="phE">[ email à confirmer ]</span></div></li>
+    <li class="rv" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small data-t="iA">Adresse</small><span class="ph" data-t="phA">[ adresse à confirmer ]</span></div></li>
+   </ul>
+  </div>
+  <form id="f" class="rv" style="--d:.15s" novalidate>
+   <label><span data-t="fN">Nom complet</span><input id="fn" name="name" required autocomplete="name"></label>
+   <label><span data-t="fC">Entreprise (facultatif)</span><input id="fc" name="company" autocomplete="organization"></label>
+   <label class="full"><span data-t="fB">Marque concernée</span>
+    <select id="fb" name="brand"><option value="GROUPE NEXA">GROUPE NEXA</option><option>NEXA BUSINESS</option><option>SYN0X</option><option>ALITA PROD</option><option>NEXORA</option><option>NEXA TECH</option><option value="?" data-t="o1">Je ne sais pas encore</option></select></label>
+   <label class="full"><span data-t="fM">Votre message</span><textarea id="fm" name="message" required></textarea></label>
+   <div class="full"><button class="btn wab" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-t="fS">Envoyer sur WhatsApp</span></button></div>
+   <p class="note full" data-t="fX">Le formulaire ouvre WhatsApp avec votre message déjà rédigé ; rien n'est envoyé sans votre confirmation.</p>
+   <div id="err" role="alert"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<div class="fab">
+ <button id="up" type="button" aria-label="Haut de page"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 15V5M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <a class="wa" id="wa" href="https://wa.me/21629495848" target="_blank" rel="noopener" aria-label="WhatsApp +216 29 495 848"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#fff"/><path d="M16 5.2a10.8 10.8 0 0 0-9.2 16.5l.3.5-1.1 4 4.1-1.1.5.3A10.8 10.8 0 1 0 16 5.2z" fill="#25d366"/><path d="M12.2 10.3c-.3-.6-.5-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.8 5.9 5.2 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.4-1.2c-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7l-1.1-2.7z" fill="#fff"/></svg><span class="tx"><span data-t="wa">Écrivez-nous</span><small>+216 29 495 848</small></span></a>
+</div>
+
+<footer>
+ <div class="wrap">
+  <span><b>GROUPE NEXA</b> · © <span id="yr">2026</span> · <span class="ph" data-t="phL">[ forme juridique et identifiant à compléter ]</span></span>
+  <nav aria-label="Sites des marques"><a href="https://jlassihaithem10-collab.github.io/nexa-business/" target="_blank" rel="noopener">NEXA BUSINESS ↗</a><a href="https://jlassihaithem10-collab.github.io/synox-app/site/" target="_blank" rel="noopener">SYN0X ↗</a></nav>
+  <span dir="ltr">Think. Innovate. Build.</span>
+ </div>
+</footer>
+
+<script>
+{
+const D=document,R=D.documentElement;R.classList.add('js');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- brands data ---------- */
+const BR={
+ nb:{n:'NEXA BUSINESS',c:'#2563ff',url:'https://jlassihaithem10-collab.github.io/nexa-business/'},
+ sx:{n:'SYN0X',c:'#6b93ff',url:'https://jlassihaithem10-collab.github.io/synox-app/site/'},
+ ap:{n:'ALITA PROD',c:'#ff3d8b'},
+ nx:{n:'NEXORA',c:'#ffb020'},
+ nt:{n:'NEXA TECH',c:'#10b981'}};
+const IC={
+ nb:'<path d="M4 7h16v11H4z"/><path d="M4 10h16M8 21h8M12 18v3"/><path d="m10 13-2 1.5 2 1.5M14 13l2 1.5-2 1.5"/>',
+ sx:'<rect x="3" y="4" width="13" height="10" rx="2"/><path d="M6 18h7M9.5 14v4"/><rect x="17" y="8" width="4" height="12" rx="1"/><path d="M6 8h3M6 11h6"/>',
+ ap:'<path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="4"/>',
+ nx:'<path d="M3 4h3l2.4 11h10L21 7H7"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+ nt:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>'};
+/* card texts (fr defaults, translated via data-t) */
+const CARD=[
+ ['nb','Logiciels & solutions digitales',"Développement de logiciels, applications web et mobiles, ERP/CRM, bases de données et cloud.",['Logiciels sur mesure','Web & mobile','ERP / CRM','Bases de données','Cloud']],
+ ['sx','Point de vente & gestion commerciale',"Système de point de vente (POS) et de gestion commerciale, développé par NEXA BUSINESS.",['Caisse POS','Gestion commerciale']],
+ ['ap','Création & communication',"Identité visuelle, design, photo et vidéo, création de contenu et communication digitale.",['Identité visuelle','Design','Photo & vidéo','Contenu','Communication digitale']],
+ ['nx','Commerce en ligne',"E-commerce et plateforme marketplace multi-vendeurs.",['E-commerce','Marketplace multi-vendeurs']],
+ ['nt','Matériel & support technique',"Vente de matériel informatique, installation et maintenance, réseaux et support technique.",['Matériel informatique','Installation','Maintenance','Réseaux','Support technique']]];
+const C2={nb:'#2563ff',sx:'#3b63e0',ap:'#d81b68',nx:'#a86a00',nt:'#047857'};
+const arrow='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+D.getElementById('bgrid').innerHTML=CARD.map(([k,tg,ds,ch],i)=>{const b=BR[k];
+ return `<article class="bc rv" data-b="${b.n==='NEXORA'?'nexora':k}" style="--c:${b.c};--c2:${C2[k]};--d:${(i%3)*.1}s">
+ ${k==='sx'?'<span class="par"><i></i><span data-t="sxP">Produit de NEXA BUSINESS</span></span>':''}
+ <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg></span><div><h3>${b.n}</h3><span class="tg" data-t="${k}T">${tg}</span></div></div>
+ <p data-t="${k}D">${ds}</p>
+ <ul>${ch.map((c,j)=>`<li data-t="${k}${j}">${c}</li>`).join('')}</ul>
+ ${b.url?`<a class="go" href="${b.url}" target="_blank" rel="noopener"><span data-t="visit">Visiter le site</span>${arrow}</a>`:`<span class="go soon"><span data-t="soon">Site web à venir</span></span>`}
+ </article>`}).join('');
+
+/* ---------- synergy links ---------- */
+const LK=[['nb','sx','k1',"Conçoit et fait évoluer le logiciel SYN0X."],
+ ['ap','nb','k2',"Identité visuelle et design des interfaces des applications."],
+ ['ap','nx','k3',"Visuels produits et contenus pour les boutiques en ligne."],
+ ['nb','nx','k4',"Développement et intégrations techniques de la plateforme."],
+ ['nt','sx','k5',"Matériel, installation et maintenance des points de vente."],
+ ['nt','nb','k6',"Postes, réseaux et infrastructure pour faire tourner les logiciels."]];
+const PN={g:"GROUPE NEXA relie les cinq marques autour d'une vision commune et facilite les projets qui font appel à plusieurs d'entre elles.",
+ nb:"Le pôle logiciel du groupe : il construit les outils numériques et porte le produit SYN0X.",
+ sx:"Le produit de caisse et de gestion commerciale, développé par NEXA BUSINESS.",
+ ap:"Le pôle création : il donne une image et une voix aux projets des autres marques.",
+ nx:"Le pôle e-commerce : il ouvre aux entreprises la vente en ligne.",
+ nt:"Le pôle matériel : il équipe, installe et maintient l'infrastructure."};
+
+/* ---------- i18n ---------- */
+const T={ar:{n1:'من نحن',n2:'علاماتنا',n3:'التكامل',n4:'الرؤية',n5:'اتصل بنا',
+hE:'مجموعة تونسية · ابتكار ورقمنة',hS:'منظومة من العلامات تُنمّي الأفكار والمؤسسات.',hP:'تجمع GROUPE NEXA علامات متخصّصة في البرمجيات والإبداع والتجارة الإلكترونية والمعدات الإعلامية، تعمل معًا حول رؤية واحدة.',b1:'اكتشف علاماتنا',b2:'تواصل معنا',
+aE:'من نحن',aT:'مجموعة أمّ، مهن متعددة، واتجاه واحد.',aP:'GROUPE NEXA مجموعة تونسية لمشاريع وأنشطة ريادية، تضمّ علامات تركّز على الابتكار والتكنولوجيا والحلول الرقمية وتطوير الأعمال.',
+vK:'رؤيتنا',vT:'بناء منظومة متكاملة من العلامات المتخصّصة، في السوق التونسية أولًا ثم على المستوى الدولي.',vP:'كل علامة تركّز على مجالها، والمجموعة تربط بينها لتقوّي كل واحدة الأخرى.',
+mK:'رسالتنا',mT:'جمع خبرات متكاملة لتقديم حلول شاملة ومتناسقة.',mP:'برمجيات، إبداع، تجارة إلكترونية ومعدات: مجموعة واحدة ترافق المشروع من الفكرة إلى التنفيذ.',
+p1:'نفهم الحاجة والسوق قبل أن نتحرك.',p2:'نبحث عن الحل الأنسب، بالأدوات المناسبة.',p3:'ننجز حلولًا ملموسة، مفيدة ومستدامة.',d1:'الابتكار',d2:'التكنولوجيا',d3:'الحلول الرقمية',d4:'تطوير الأعمال',
+bE:'علاماتنا',bT:'خمس علامات، منظومة واحدة.',bP:'لكل علامة مجالها وهويتها. ومعًا تغطي أهم مراحل مسار المؤسسة: صورتها، أدواتها، مبيعاتها وتجهيزاتها.',
+nbT:'برمجيات وحلول رقمية',nbD:'تطوير البرمجيات، تطبيقات الويب والموبايل، ERP/CRM، قواعد البيانات والسحابة.',nb0:'برمجيات حسب الطلب',nb1:'ويب وموبايل',nb2:'ERP / CRM',nb3:'قواعد البيانات',nb4:'السحابة',
+sxP:'منتج تابع لـ NEXA BUSINESS',sxT:'نقاط البيع والإدارة التجارية',sxD:'نظام نقاط بيع (POS) وإدارة تجارية، طوّرته NEXA BUSINESS.',sx0:'نقطة بيع POS',sx1:'الإدارة التجارية',
+apT:'الإبداع والتواصل',apD:'الهوية البصرية، التصميم، التصوير والفيديو، صناعة المحتوى والتواصل الرقمي.',ap0:'الهوية البصرية',ap1:'التصميم',ap2:'تصوير وفيديو',ap3:'صناعة المحتوى',ap4:'التواصل الرقمي',
+nxT:'التجارة الإلكترونية',nxD:'التجارة الإلكترونية ومنصة متعددة البائعين.',nx0:'تجارة إلكترونية',nx1:'منصة متعددة البائعين',
+ntT:'المعدات والدعم التقني',ntD:'بيع المعدات الإعلامية، التركيب والصيانة، الشبكات والدعم التقني.',nt0:'معدات إعلامية',nt1:'التركيب',nt2:'الصيانة',nt3:'الشبكات',nt4:'الدعم التقني',
+visit:'زيارة الموقع',soon:'الموقع قريبًا',
+sE:'التكامل',sT:'علامات تعمل معًا.',sP:'كل علامة تقدّم خبرتها، وعندما ترتبط ببعضها تستطيع الإجابة عن المشروع بأكمله دون تعدّد المحاورين.',sH:'اضغط على علامة لترى روابطها.',
+k1:'تصمّم برنامج SYN0X وتطوّره باستمرار.',k2:'الهوية البصرية وتصميم واجهات التطبيقات.',k3:'صور المنتجات والمحتوى للمتاجر الإلكترونية.',k4:'التطوير والربط التقني للمنصة.',k5:'المعدات والتركيب والصيانة لنقاط البيع.',k6:'الأجهزة والشبكات والبنية التحتية لتشغيل البرمجيات.',
+pg:'تربط GROUPE NEXA بين العلامات الخمس حول رؤية مشتركة، وتسهّل المشاريع التي تحتاج إلى أكثر من علامة.',pnb:'القطب البرمجي للمجموعة: يبني الأدوات الرقمية ويحتضن منتج SYN0X.',psx:'منتج نقاط البيع والإدارة التجارية، من تطوير NEXA BUSINESS.',pap:'القطب الإبداعي: يمنح مشاريع العلامات الأخرى صورة وصوتًا.',pnx:'قطب التجارة الإلكترونية: يفتح للمؤسسات باب البيع عبر الإنترنت.',pnt:'قطب المعدات: يجهّز البنية التحتية ويركّبها ويصونها.',
+jT:'مثال على مسار: محلّ تجاري ينطلق',jN:'سيناريو توضيحي يبيّن كيف يمكن أن تتكامل العلامات.',j1:'تصنع الهوية البصرية وأول المحتويات.',j2:'توفّر المعدات والشبكة وتركّبها.',j3:'تدير المبيعات في نقطة البيع والإدارة التجارية.',j4:'تفتح قناة للبيع عبر الإنترنت.',j5:'تطوّر أدوات حسب الطلب عندما يكبر النشاط.',
+tE:'الرؤية طويلة المدى',tT:'من تونس نحو العالم.',tP:'مسار من ثلاث مراحل: علامات قوية، ثم منظومة تربط بينها، ثم انفتاح على أسواق جديدة.',
+t1l:'المرحلة 1 · تونس',t1:'البناء',t1p:'تطوير علامات متخصّصة وقوية في السوق التونسية.',t2l:'المرحلة 2 · المنظومة',t2:'التكامل',t2p:'ربط هذه العلامات في منظومة متناسقة بعروض متكاملة.',t3l:'المرحلة 3 · دوليًا',t3:'الانتشار',t3p:'حمل منظومة GROUPE NEXA خارج تونس نحو الأسواق الدولية.',
+cE:'اتصل بنا',cT:'لنتحدث عن مشروعك.',cP:'لديك سؤال عن المجموعة أو إحدى علاماتها؟ راسلنا وسنوجّهك إلى الفريق المناسب.',iE:'البريد الإلكتروني',iA:'العنوان',phE:'[ البريد الإلكتروني يُؤكَّد لاحقًا ]',phA:'[ العنوان يُؤكَّد لاحقًا ]',
+fN:'الاسم الكامل',fC:'المؤسسة (اختياري)',fB:'العلامة المعنية',o1:'لا أعرف بعد',fM:'رسالتك',fS:'أرسل عبر واتساب',fX:'يفتح النموذج واتساب مع رسالتك جاهزة، ولا يُرسل شيء دون تأكيدك.',
+wa:'راسلنا',phL:'[ الشكل القانوني والمعرّف يُستكملان لاحقًا ]',err:'يرجى كتابة اسمك ورسالتك.',
+wH:'مرحبًا GROUPE NEXA',wN:'الاسم',wC:'المؤسسة',wB:'العلامة'},
+en:{n1:'About',n2:'Our brands',n3:'Synergies',n4:'Vision',n5:'Contact',
+hE:'Tunisian group · Innovation & digital',hS:'An ecosystem of brands that helps ideas and businesses grow.',hP:'GROUPE NEXA brings together brands specialised in software, creative work, e-commerce and IT hardware, working together around one shared vision.',b1:'Discover our brands',b2:'Contact us',
+aE:'Who we are',aT:'One parent group, several crafts, one direction.',aP:'GROUPE NEXA is a Tunisian group of entrepreneurial projects and activities. Its brands focus on innovation, technology, digital solutions and business development.',
+vK:'Our vision',vT:'Build an integrated ecosystem of specialised brands, first in Tunisia, then internationally.',vP:'Each brand focuses on its craft; the group connects them so they strengthen one another.',
+mK:'Our mission',mT:'Bring complementary expertise together to deliver complete, consistent solutions.',mP:'Software, creative, e-commerce and hardware: one group to support a project end to end, from idea to delivery.',
+p1:'Understand the need and the market before acting.',p2:'Look for the right solution, with the right tools.',p3:'Deliver concrete, useful and lasting solutions.',d1:'Innovation',d2:'Technology',d3:'Digital solutions',d4:'Business development',
+bE:'Our brands',bT:'Five brands, one ecosystem.',bP:'Each brand has its own craft and identity. Together they cover the key stages of a company\'s journey: its image, its tools, its sales and its equipment.',
+nbT:'Software & digital solutions',nbD:'Software development, web and mobile apps, ERP/CRM, databases and cloud.',nb0:'Custom software',nb1:'Web & mobile',nb2:'ERP / CRM',nb3:'Databases',nb4:'Cloud',
+sxP:'A NEXA BUSINESS product',sxT:'Point of sale & retail management',sxD:'Point-of-sale (POS) and retail management system, developed by NEXA BUSINESS.',sx0:'POS',sx1:'Retail management',
+apT:'Creative & communication',apD:'Visual identity, design, photo and video, content creation and digital communication.',ap0:'Visual identity',ap1:'Design',ap2:'Photo & video',ap3:'Content',ap4:'Digital communication',
+nxT:'E-commerce',nxD:'E-commerce and a multi-vendor marketplace platform.',nx0:'E-commerce',nx1:'Multi-vendor marketplace',
+ntT:'Hardware & technical support',ntD:'IT hardware sales, installation and maintenance, networks and technical support.',nt0:'IT hardware',nt1:'Installation',nt2:'Maintenance',nt3:'Networks',nt4:'Technical support',
+visit:'Visit the website',soon:'Website coming soon',
+sE:'Synergies',sT:'Brands that work together.',sP:'Each brand brings its expertise. Connected, they can answer a whole project without multiplying contacts.',sH:'Tap a brand to see its links.',
+k1:'Designs and keeps improving the SYN0X software.',k2:'Visual identity and interface design for apps.',k3:'Product visuals and content for online stores.',k4:'Platform development and technical integrations.',k5:'Hardware, installation and maintenance for points of sale.',k6:'Workstations, networks and infrastructure to run the software.',
+pg:'GROUPE NEXA connects the five brands around a shared vision and makes projects that need several of them easier.',pnb:'The group\'s software arm: it builds digital tools and carries the SYN0X product.',psx:'The point-of-sale and retail management product, developed by NEXA BUSINESS.',pap:'The creative arm: it gives the other brands\' projects an image and a voice.',pnx:'The e-commerce arm: it opens online sales to businesses.',pnt:'The hardware arm: it equips, installs and maintains infrastructure.',
+jT:'Example journey: a shop getting started',jN:'An illustrative scenario showing how the brands can complement each other.',j1:'Creates the visual identity and first content.',j2:'Supplies and installs hardware and the network.',j3:'Runs till sales and retail management.',j4:'Opens an online sales channel.',j5:'Builds custom tools as the business grows.',
+tE:'Long-term vision',tT:'From Tunisia to the world.',tP:'A three-stage path: strong brands, an ecosystem that connects them, then opening up to new markets.',
+t1l:'Stage 1 · Tunisia',t1:'Build',t1p:'Develop strong, specialised brands in the Tunisian market.',t2l:'Stage 2 · Ecosystem',t2:'Integrate',t2p:'Connect these brands into a coherent ecosystem with complementary offers.',t3l:'Stage 3 · International',t3:'Expand',t3p:'Take the GROUPE NEXA ecosystem beyond Tunisia, into international markets.',
+cE:'Contact',cT:'Let\'s talk about your project.',cP:'A question about the group or one of its brands? Write to us and we will point you to the right team.',iE:'Email',iA:'Address',phE:'[ email to be confirmed ]',phA:'[ address to be confirmed ]',
+fN:'Full name',fC:'Company (optional)',fB:'Brand concerned',o1:'Not sure yet',fM:'Your message',fS:'Send on WhatsApp',fX:'The form opens WhatsApp with your message ready; nothing is sent without your confirmation.',
+wa:'Message us',phL:'[ legal form and registration to be added ]',err:'Please enter your name and a message.',
+wH:'Hello GROUPE NEXA',wN:'Name',wC:'Company',wB:'Brand'}};
+const fr={err:'Merci d\'indiquer votre nom et votre message.',wH:'Bonjour GROUPE NEXA',wN:'Nom',wC:'Entreprise',wB:'Marque'};
+LK.forEach(l=>fr[l[2]]=l[3]);Object.keys(PN).forEach(k=>fr['p'+k]=PN[k]);
+D.querySelectorAll('[data-t]').forEach(e=>fr[e.dataset.t]=e.textContent);
+T.fr=fr;let L='fr';
+const tr=k=>T[L][k]||fr[k]||'';
+const META={fr:D.querySelector('meta[name=description]').content,ar:'GROUPE NEXA، مجموعة تونسية لمشاريع ريادية: ابتكار، تكنولوجيا، حلول رقمية وتطوير الأعمال. Think. Innovate. Build.',en:'GROUPE NEXA, a Tunisian group of entrepreneurial projects: innovation, technology, digital solutions and business development. Think. Innovate. Build.'};
+
+/* ---------- hero orbit ---------- */
+const O=D.getElementById('orb'),C=280,RR=205;
+const ON=[['nb',-90],['ap',-18],['nx',54],['nt',126],['sx',198]];
+const pos=(a,r)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
+let os=`<defs><radialGradient id="core" cx="50%" cy="40%"><stop offset="0" stop-color="#0e3a4d"/><stop offset="1" stop-color="#041a23"/></radialGradient><linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563ff"/><stop offset=".5" stop-color="#ff3d8b"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+<g class="spin"><circle cx="${C}" cy="${C}" r="${RR}" fill="none" stroke="#1d4a5a" stroke-width="1.5" stroke-dasharray="2 10"/></g>
+<g class="spin rev"><circle cx="${C}" cy="${C}" r="130" fill="none" stroke="#1d4a5a" stroke-width="1.2" stroke-dasharray="30 18"/></g>
+<circle cx="${C}" cy="${C}" r="258" fill="none" stroke="#123848" stroke-width="1"/>`;
+const ring=[];ON.forEach((o,i)=>{const n=ON[(i+1)%ON.length];ring.push([o,n])});
+/* spokes and ring links */
+os+='<g id="sp">'+ON.map(([k,a])=>{const p=pos(a,RR);return `<line x1="${C}" y1="${C}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="${BR[k].c}" stroke-opacity=".55" stroke-width="2" class="flow" style="animation-delay:-${(Math.random()*1.6).toFixed(2)}s"/>`}).join('')+'</g>';
+os+=ON.map(([k,a],i)=>{const p=pos(a,RR),r=k==='sx'?30:40;return `<g class="nd" data-k="${k}" style="animation-delay:${.3+i*.12}s"><circle class="halo" cx="${p[0]}" cy="${p[1]}" r="${r+10}" fill="${BR[k].c}" opacity=".18"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#06222e" stroke="${BR[k].c}" stroke-width="3"/><g transform="translate(${p[0]-(k==='sx'?16:20)} ${p[1]-(k==='sx'?16:20)}) scale(${k==='sx'?1.33:1.67})" fill="none" stroke="${BR[k].c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g><text x="${p[0]}" y="${p[1]+r+24}" text-anchor="middle" fill="#e3f3f8" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${k==='sx'?19:20}" letter-spacing=".3">${BR[k].n}</text></g>`}).join('');
+os+=`<g class="nd" style="animation-delay:.1s"><circle cx="${C}" cy="${C}" r="80" fill="url(#core)" stroke="url(#cs)" stroke-width="3"/><text x="${C}" y="${C-6}" text-anchor="middle" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">GROUPE</text><text x="${C}" y="${C+22}" text-anchor="middle" fill="#7fa6ff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">NEXA</text></g>`;
+/* NEXA BUSINESS -> SYN0X tether (product link) */
+const pb=pos(-90,RR),psx=pos(198,RR);
+os=os.replace('<g id="sp">',`<path d="M${pb[0]} ${pb[1]} Q ${C-250} ${C-170} ${psx[0]} ${psx[1]}" fill="none" stroke="#6b93ff" stroke-width="1.5" stroke-dasharray="3 6" opacity=".7"/><g id="sp">`);
+O.innerHTML=os;
+const nds=[...O.querySelectorAll('.nd[data-k]')];
+const spread=s=>nds.forEach((n,i)=>{const a=ON[i][1]*Math.PI/180;n.style.transform=`translate(${(Math.cos(a)*s).toFixed(1)}px,${(Math.sin(a)*s).toFixed(1)}px)`});
+/* tilt */
+const orbEl=D.querySelector('.orbit');
+if(!still&&matchMedia('(pointer:fine)').matches){const h=D.querySelector('.hero');h.addEventListener('pointermove',e=>{const r=orbEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;O.style.setProperty('--ry',(x*12).toFixed(2)+'deg');O.style.setProperty('--rx',(-y*10).toFixed(2)+'deg')});h.addEventListener('pointerleave',()=>{O.style.setProperty('--ry','0deg');O.style.setProperty('--rx','0deg')})}
+
+/* ---------- marquee ---------- */
+const mw=[['NEXA BUSINESS','#2563ff'],['SYN0X','#6b93ff'],['ALITA PROD','#ff3d8b'],['NEXORA','#ffb020'],['NEXA TECH','#10b981'],['Think. Innovate. Build.','#7fa6ff']];
+D.getElementById('mq').innerHTML=[...mw,...mw].map(([w,c])=>`<span style="--c:${c}">${w}</span>`).join('');
+
+/* ---------- synergy diagram ---------- */
+const G=D.getElementById('dg');
+const NP={g:[300,265],nb:[300,62],sx:[520,195],nt:[438,440],nx:[162,440],ap:[80,195]};
+let gs='<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>';
+gs+=['nb','sx','nt','nx','ap'].map(k=>`<line class="ed sp" data-a="g" data-b="${k}" x1="${NP.g[0]}" y1="${NP.g[1]}" x2="${NP[k][0]}" y2="${NP[k][1]}" stroke="#1d4a5a" stroke-width="1.5" stroke-dasharray="3 6"/>`).join('');
+gs+=LK.map(([a,b])=>{const p=NP[a],q=NP[b];return `<line class="ed lk flow" data-a="${a}" data-b="${b}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="url(#e-${a}-${b})" stroke-width="2.5" stroke-linecap="round"/>`}).join('');
+gs+='<defs>'+LK.map(([a,b])=>{const p=NP[a],q=NP[b];return `<linearGradient id="e-${a}-${b}" gradientUnits="userSpaceOnUse" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"><stop offset="0" stop-color="${BR[a].c}"/><stop offset="1" stop-color="${BR[b].c}"/></linearGradient>`}).join('')+'</defs>';
+const node=(k)=>{const [x,y]=NP[k],hub=k==='g',r=hub?58:(k==='sx'?38:44),c=hub?'#7fa6ff':BR[k].c,name=hub?'GROUPE NEXA':BR[k].n;
+ const label=hub?`<text x="${x}" y="${y-3}" text-anchor="middle" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="19">GROUPE</text><text x="${x}" y="${y+19}" text-anchor="middle" fill="#7fa6ff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="19">NEXA</text>`
+  :`<g transform="translate(${x-r*.45} ${y-r*.45}) scale(${(r*.9/24).toFixed(2)})" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g><text x="${x}" y="${y+r+26}" text-anchor="middle" fill="#e3f3f8" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="23">${name}</text>`;
+ return `<g class="gn" data-k="${k}" tabindex="0" role="button" aria-label="${name}"><circle cx="${x}" cy="${y}" r="${r+16}" fill="${c}" opacity=".16" filter="url(#gl)"/><circle class="ring" cx="${x}" cy="${y}" r="${r+9}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="6 7"/><circle class="r" cx="${x}" cy="${y}" r="${r}" fill="#06222e" stroke="${c}" stroke-width="3"/>${label}</g>`};
+gs+=['g','nb','sx','nt','nx','ap'].map(node).join('');
+G.innerHTML=gs;
+const P=D.getElementById('panel');let sel='g';
+const drawPanel=()=>{const hub=sel==='g',c=hub?'#7fa6ff':BR[sel].c,name=hub?'GROUPE NEXA':BR[sel].n;
+ const links=hub?LK:LK.filter(l=>l[0]===sel||l[1]===sel);
+ P.style.setProperty('--c',c);
+ P.innerHTML=`<h3><i></i>${name}</h3><p>${tr('p'+sel)}</p><ul>${links.map(([a,b,k],i)=>{const o=hub?null:(a===sel?b:a);const lab=hub?`${BR[a].n} ↔ ${BR[b].n}`:`↔ ${BR[o].n}`;const cc=hub?BR[a].c:BR[o].c;return `<li style="--c2:${cc};animation-delay:${i*.06}s"><b dir="ltr">${lab}</b><span>${tr(k)}</span></li>`}).join('')}</ul>`};
+const select=k=>{sel=k;
+ G.querySelectorAll('.gn').forEach(g=>{const kk=g.dataset.k;g.classList.toggle('sel',kk===k);const linked=k==='g'||kk===k||kk==='g'||LK.some(l=>(l[0]===k&&l[1]===kk)||(l[1]===k&&l[0]===kk));g.classList.toggle('dim',!linked);g.setAttribute('aria-pressed',kk===k)});
+ G.querySelectorAll('.ed').forEach(e=>{const on=k==='g'?e.classList.contains('lk'):(e.dataset.a===k||e.dataset.b===k);e.classList.toggle('dim',!on&&!(k==='g'));e.classList.toggle('on',on&&k!=='g'&&e.classList.contains('lk'))});
+ drawPanel()};
+G.addEventListener('click',e=>{const g=e.target.closest('.gn');if(g)select(g.dataset.k)});
+G.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.gn')){e.preventDefault();select(e.target.closest('.gn').dataset.k)}});
+select('g');
+
+/* ---------- language ---------- */
+const setL=l=>{L=T[l]?l:'fr';R.lang=L;R.dir=L==='ar'?'rtl':'ltr';
+ D.querySelectorAll('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(v)e.textContent=v});
+ D.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ D.querySelector('meta[name=description]').content=META[L];
+ const er=D.getElementById('err');if(er.classList.contains('show'))er.textContent=tr('err');
+ drawPanel();try{localStorage.setItem('gnl',L)}catch(e){}};
+D.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem('gnl')}catch(e){}
+if(!saved){const q=new URLSearchParams(location.search).get('lang');saved=q||((navigator.language||'').startsWith('ar')?'ar':(navigator.language||'').startsWith('en')?'en':'fr')}
+
+/* ---------- form -> WhatsApp ---------- */
+const PHONE='21629495848';
+D.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const n=D.getElementById('fn').value.trim(),m=D.getElementById('fm').value.trim(),c=D.getElementById('fc').value.trim(),bs=D.getElementById('fb'),b=bs.value==='?'?bs.options[bs.selectedIndex].textContent:bs.value,er=D.getElementById('err');
+ if(!n||!m){er.textContent=tr('err');er.classList.remove('show');void er.offsetWidth;er.classList.add('show');return}
+ er.classList.remove('show');
+ const txt=`${tr('wH')}\n${tr('wN')}: ${n}${c?`\n${tr('wC')}: ${c}`:''}\n${tr('wB')}: ${b}\n\n${m}`;
+ window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`,'_blank','noopener')});
+
+/* ---------- menu ---------- */
+const nav=D.getElementById('nav'),mb=D.getElementById('menu');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+
+/* ---------- card spotlight ---------- */
+D.getElementById('bgrid').addEventListener('pointermove',e=>{const c=e.target.closest('.bc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+
+/* ---------- misc ---------- */
+D.getElementById('yr').textContent=new Date().getFullYear();
+const up=D.getElementById('up');up.addEventListener('click',()=>scrollTo({top:0,behavior:still?'auto':'smooth'}));
+const secs=[...D.querySelectorAll('nav.links a')].map(a=>[a,D.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
+const rvs=D.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+ const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)secs.forEach(([a,s])=>a.classList.toggle('act',s===x.target))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>spy.observe(x[1]));
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});rvs.forEach(r=>io.observe(r));
+}else rvs.forEach(r=>r.classList.add('in'));
+
+/* ---------- scroll effects ---------- */
+const pr=D.getElementById('prog'),hd=D.getElementById('hd'),road=D.getElementById('road'),rl=D.getElementById('rail'),hero=D.querySelector('.hero');
+let tick=false;
+const onS=()=>{tick=false;const y=scrollY,h=R.scrollHeight-innerHeight;
+ pr.style.transform=`scaleX(${h>0?y/h:0})`;up.classList.toggle('on',y>900);hd.classList.toggle('on',y>20);
+ if(!still){const p=Math.min(1,Math.max(0,y/(hero.offsetHeight*.8)));spread(p*26)}
+ const r=road.getBoundingClientRect();const q=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.15)));rl.parentElement.style.setProperty('--p',q.toFixed(3))};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});
+addEventListener('resize',onS);
+setL(saved);onS();
+}
+</script>
+</body>
+</html>
